@@ -15,3 +15,25 @@
    - Add the appropriate git tags
    - Push those git tags to GitHub
    - Publish the package to npm
+
+## Update release notes
+
+1. After publishing releases, go to the [releases page](https://github.com/chanzuckerberg/frontend-libs/releases)
+2. Click the "edit" button for any new releases
+3. Add release notes for each, with sections for each Breaking, Features, Bugfixes, and Maintenance. For example
+
+   ```md
+   ### Breaking
+   - Breaking change 1
+   - Breaking change 2
+
+   ### Features
+   - A new feature
+
+   ### Bugfixes
+   - Some bug fix
+
+   ### Maintenance
+   - Updated some dependencies
+   - Updated some config
+   ```
