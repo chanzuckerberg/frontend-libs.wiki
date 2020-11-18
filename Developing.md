@@ -78,9 +78,3 @@ Luckily, we have a utility to do that for us.
 `yarn check-ts-references` will see if any project references are out of date, and runs on CI.
 
 `yarn update-ts-references` will automatically detect the relationships between projects, and update the tsconfig.json files as necessary. Note that you may have to run `yarn lint:fix` after updating project references, to make sure everything is formatted properly.
-
-### Publishing
-
-We use [Lerna](https://github.com/lerna/lerna) to publish the packages. When you're ready to publish, simply run the `yarn publish-packages` script.
-
-It will detect which packages have changed, and prompt you for the new version numbers for them. Once you've made those selections, it will update the version numbers in the affected package.json files, add git tags, and publish the packages to npm. So be sure everything is green first!
