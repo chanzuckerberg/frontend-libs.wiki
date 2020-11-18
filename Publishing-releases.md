@@ -1,4 +1,4 @@
-❗ Publishing can only be done by CZI employees ❗
+❗ Publishing can only be done by Chan Zuckerberg Initiative employees ❗
 
 ## Prerequisites
 
