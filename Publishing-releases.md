@@ -11,7 +11,7 @@
 2. Run `yarn publish-packages`. This uses Lerna to detect which packages have changed, and will prompt you for new version numbers.
 3. When choosing version numbers, use [Semantic Versioning](https://semver.org/).
 4. The script will
-   - Update package.json files with new version numbers
+   - Update package.json files with the new version numbers
    - Add the appropriate git tags
    - Push those git tags to GitHub
    - Publish the package to npm
