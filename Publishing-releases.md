@@ -44,4 +44,4 @@ Add a heading for the new version and the release date below the "unreleased" he
    - A really old feature
    ```
 
-Commit CHANGELOG updates directly to master, after publishing releases. Ideally we could do this at the same time, but Lerna doesn't make that straightforward.
+Commit CHANGELOG updates directly to master after publishing releases. Ideally we could do this at the same time as the publish, but Lerna doesn't make that straightforward.
