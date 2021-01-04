@@ -15,3 +15,33 @@
    - Add the appropriate git tags
    - Push those git tags to GitHub
    - Publish the package to npm
+
+## Update CHANGELOG
+
+For each package that was updated, update its CHANGELOG.md file.
+
+Add a heading for the new version and the release date below the "unreleased" heading. Move any items in the "unreleased" section into the section for the new version, along with any other items that will be in the release.
+
+   For exapmle, if the CHANGELOG looks like
+
+   ```md
+   ## Unreleased
+   - My awesome new feature
+
+   ## v6.6.6 (1984-12-21)
+   - A really old feature
+   ```
+
+   You would update it as follows for v6.7.0
+
+   ```md
+   ## Unreleased
+
+   ## v6.7.0 (2020-12-04)
+   - My awesome new feature
+
+   ## v6.6.6 (1984-12-21)
+   - A really old feature
+   ```
+
+Commit CHANGELOG updates directly to master, after publishing releases. Ideally we could do this at the same time, but Lerna doesn't make that straightforward.
