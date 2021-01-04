@@ -1,4 +1,4 @@
-❗ Publishing can only be done by Chan Zuckerberg Initiative employees ❗
+❗ Publishing can only be done by Chan Zuckerberg Initiative employees with organization access in NPM ❗
 
 ## Prerequisites
 
