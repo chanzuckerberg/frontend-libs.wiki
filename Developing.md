@@ -1,5 +1,18 @@
 This project is a monorepo, which means it contains multiple separate projects. Getting started isn't any different than a normal repo, though.
 
+- [Setup](#setup)
+  - [Requirements](#requirements)
+  - [Clone the project](#clone-the-project)
+  - [Install dependencies](#install-dependencies)
+- [Working in the monorepo](#working-in-the-monorepo)
+  - [Packages](#packages)
+  - [Naming](#naming)
+  - [Tests and linting](#testing-and-linting)
+  - [TypeScript](#typescript)
+  - [Dependencies](#dependencies)
+    - [yarn.lock files](#yarnlock-files)
+    - [dev dependencies](#dev-dependencies)
+
 ## Setup
 
 ### Requirements
@@ -78,3 +91,17 @@ Luckily, we have a utility to do that for us.
 `yarn check-ts-references` will see if any project references are out of date, and runs on CI.
 
 `yarn update-ts-references` will automatically detect the relationships between projects, and update the tsconfig.json files as necessary. Note that you may have to run `yarn lint:fix` after updating project references, to make sure everything is formatted properly.
+
+### Dependencies
+
+#### yarn.lock files
+
+There should be only a single yarn.lock file, at the top level of the repo. Individual packages should not have there own lockfile.
+
+Yarn knows how to operate in the monorepo, and will handle this automatically.
+
+#### dev dependencies
+
+All dev dependencies should be added at the top-level. So individual packages should not specify their own dev dependencies. Likewise, individual packages generally shouldn't implement their own test/lint/dev commands. `yarn test` or `yarn lint` at the top level will test and lint all packages.
+
+This ensures that all packages use the same versions of dev dependencies, such as Jest, TypeScript, and eslint.
