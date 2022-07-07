@@ -5,7 +5,7 @@
 1. Make sure you're in the chanzuckerberg organization on npm
 2. Turn on 2-factor authentication for npm
 
-## Update CHANGELOG
+## Update CHANGELOG (do this first)
 
 For each package that will be updated, update its CHANGELOG.md file.
 
@@ -35,7 +35,7 @@ Add a heading for the new version and the release date below the "unreleased" he
 
 Commit CHANGELOG updates directly to master before publishing releases. Ideally we could do this at the same time as the publish, but Lerna doesn't make that straightforward.
 
-## Publish
+## Publish (after changelogs have been updated)
 
 1. Make sure everything is green on [CI](https://github.com/chanzuckerberg/frontend-libs/actions)
 2. Run `yarn publish-packages`. This uses Lerna to detect which packages have changed, and will prompt you for new version numbers.
