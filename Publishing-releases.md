@@ -11,7 +11,7 @@ For each package that will be updated, update its CHANGELOG.md file.
 
 Add a heading for the new version and the release date below the "unreleased" heading. Move any items in the "unreleased" section into the section for the new version, along with any other items that will be in the release.
 
-   For exapmle, if the CHANGELOG looks like
+   For example, if the CHANGELOG looks like
 
    ```md
    ## Unreleased
