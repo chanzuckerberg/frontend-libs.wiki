@@ -20,7 +20,7 @@ This project is a monorepo, which means it contains multiple separate projects. 
 Ensure you have the following installed
 
 - [Node](https://nodejs.org/en/)
-- [Yarn](https://classic.yarnpkg.com/en/)
+- (Optional) You can install the right version of Node and npm via [nodenv](https://github.com/nodenv/nodenv) by running `nodenv install`
 
 ### Clone the project
 
@@ -41,7 +41,7 @@ cd frontend-libs
 Install the dependencies for all projects with a single command
 
 ```sh
-yarn install
+npm install
 ```
 
 ## Working in the monorepo
@@ -58,19 +58,15 @@ To run a command for a package, there are two options:
 
    ```sh
    cd packages/eslint-plugin-stories
-   yarn add --dev @types/eslint
+   npm intall --save-dev @types/eslint
    ```
-2. Run `yarn workspace <package-name> <command>` from the root of the monorepo
+2. Run `npm --workspace <package-name> <command>` from the root of the monorepo
 
    ```sh
-   yarn workspace eslint-plugin-stories add --dev @types/eslint
+   npm --workspace eslint-plugin-stories install --save-dev @types/eslint
    ```
 
-When adding a dependency between packages in the monorepo, you'll need to specify a version. Otherwise, yarn will try to fetch the package from the registry, instead of locally (see https://github.com/yarnpkg/yarn/issues/4878).
-
-```sh
-yarn workspace my-awesome-package add @chanzuckerberg/eslint-plugin-stories@1.0.1
-```
+When adding a dependency **_between packages in the monorepo_**, you should specify `workspace:*` as the version.
 
 ### Naming
 
@@ -88,20 +84,20 @@ We use [TypeScript project references](https://www.typescriptlang.org/docs/handb
 
 Luckily, we have a utility to do that for us.
 
-`yarn check-ts-references` will see if any project references are out of date, and runs on CI.
+`npm run check-ts-references` will see if any project references are out of date, and runs on CI.
 
-`yarn update-ts-references` will automatically detect the relationships between projects, and update the tsconfig.json files as necessary. Note that you may have to run `yarn lint:fix` after updating project references, to make sure everything is formatted properly.
+`npm run update-ts-references` will automatically detect the relationships between projects, and update the tsconfig.json files as necessary. Note that you may have to run `npm run lint -- --fix` after updating project references, to make sure everything is formatted properly.
 
 ### Dependencies
 
-#### yarn.lock files
+#### package-lock.json files
 
-There should be only a single yarn.lock file, at the top level of the repo. Individual packages should not have there own lockfile.
+There should be only a single package-lock.json file, at the top level of the repo. Individual packages should not have there own lockfile.
 
-Yarn knows how to operate in the monorepo, and will handle this automatically.
+NPM knows how to operate in the monorepo, and will handle this automatically.
 
 #### dev dependencies
 
-All dev dependencies should be added at the top-level. So individual packages should not specify their own dev dependencies. Likewise, individual packages generally shouldn't implement their own test/lint/dev commands. `yarn test` or `yarn lint` at the top level will test and lint all packages.
+All dev dependencies should be added at the top-level. So individual packages should not specify their own dev dependencies. Likewise, individual packages generally shouldn't implement their own test/lint/dev commands. `npm run test` or `npm run lint` at the top level will test and lint all packages.
 
 This ensures that all packages use the same versions of dev dependencies, such as Jest, TypeScript, and eslint.
