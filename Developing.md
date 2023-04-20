@@ -10,7 +10,7 @@ This project is a monorepo, which means it contains multiple separate projects. 
   - [Tests and linting](#testing-and-linting)
   - [TypeScript](#typescript)
   - [Dependencies](#dependencies)
-    - [yarn.lock files](#yarnlock-files)
+    - [package-lock.json files](#package-lockjson-files)
     - [dev dependencies](#dev-dependencies)
 
 ## Setup
@@ -50,7 +50,7 @@ npm install
 
 Each directory under the `packages/` directory is its own npm package, complete with their own package.json and README.md files.
 
-These can have dependencies between each other, which is made possible by [yarn workspaces](https://classic.yarnpkg.com/en/docs/workspaces/).
+These can have dependencies between each other, which is made possible by [npm workspaces](https://docs.npmjs.com/cli/v9/using-npm/workspaces?v=true).
 
 To run a command for a package, there are two options:
 
@@ -74,13 +74,13 @@ The name of each package (specified in the package.json's `name` field) is the p
 
 ### Tests and linting
 
-Run the tests for all packages at once by running `yarn test` at the root of the monorepo.
+Run the tests for all packages at once by running `npm run test` at the root of the monorepo.
 
-Likewise, run eslint for all packages with `yarn lint`.
+Likewise, run eslint for all packages with `npm run lint`.
 
 ### TypeScript
 
-We use [TypeScript project references](https://www.typescriptlang.org/docs/handbook/project-references.html) to specify the relationships between projects for the TypeScript compiler. This makes compilation (the `yarn build` script) very fast. But it means we have to keep the references between projects up to date in their tsconfig.json files.
+We use [TypeScript project references](https://www.typescriptlang.org/docs/handbook/project-references.html) to specify the relationships between projects for the TypeScript compiler. This makes compilation (the `npm run build` script) very fast. But it means we have to keep the references between projects up to date in their tsconfig.json files.
 
 Luckily, we have a utility to do that for us.
 
